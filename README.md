@@ -132,33 +132,3 @@ Copie `accessToken` e use em **Authorize** no Swagger como `Bearer <token>`.
 ## Códigos HTTP utilizados
 `200` sucesso; `201` criado; `204` operação concluída sem corpo; `400` dados inválidos; `401` não autenticado; `403` sem permissão; `404` não encontrado; `409` conflito; `500` erro interno.
 
-## Estrutura
-- `src/routes`: definição das rotas.
-- `src/middlewares`: autenticação, autorização e erros.
-- `src/config`: conexão Prisma.
-- `prisma/schema.prisma`: modelo de dados.
-- `docs/openapi.json`: documentação OpenAPI.
-- `prisma/seed.js`: categorias e administrador de demonstração.
-
-## Limitações e próximos passos
-Esta entrega é uma base acadêmica funcional de API. As imagens são recebidas como URLs externas; upload real de arquivos, notificações, mapa interativo, moderação avançada, testes automatizados e integração oficial com canais da prefeitura são evoluções futuras. A plataforma não representa, por si só, um canal oficial de atendimento municipal.
-
-## Licença
-Projeto acadêmico — SmartCity JC.
-
-
-## Frontend web (React + Vite)
-
-O frontend está na pasta `frontend/`.
-
-Com a API e o PostgreSQL em execução, abra outro terminal:
-```bash
-cd frontend
-npm install
-cp .env.example .env
-npm run dev
-```
-Acesse `http://localhost:5173`. Se necessário, ajuste `VITE_API_URL` no arquivo `frontend/.env`.
-
-O frontend oferece feed, busca e filtros, cadastro/login, criação de ocorrências, apoios, comentários, mapa e painel administrativo. Imagens são informadas por URL externa; não há upload de arquivos. O mapa exige latitude e longitude. O projeto precisa ser executado e testado no ambiente local.
-
