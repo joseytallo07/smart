@@ -162,16 +162,3 @@ Acesse `http://localhost:5173`. Se necessário, ajuste `VITE_API_URL` no arquivo
 
 O frontend oferece feed, busca e filtros, cadastro/login, criação de ocorrências, apoios, comentários, mapa e painel administrativo. Imagens são informadas por URL externa; não há upload de arquivos. O mapa exige latitude e longitude. O projeto precisa ser executado e testado no ambiente local.
 
-
-## Publicação do frontend no GitHub Pages
-
-O workflow `.github/workflows/deploy.yml` publica automaticamente a pasta `frontend/` quando houver push na branch `main`.
-
-1. No GitHub, abra **Settings → Pages** e selecione **GitHub Actions** como fonte de publicação.
-2. A API Express e o PostgreSQL precisam estar hospedados em um serviço externo; o GitHub Pages hospeda apenas o frontend estático.
-3. Configure a URL pública da API em **Settings → Secrets and variables → Actions → Variables → New repository variable**:
-   - Nome: `VITE_API_URL`
-   - Valor: `https://SEU-DOMINIO/api` (sem barra no final).
-4. Faça push para `main`. Acompanhe a publicação em **Actions**.
-
-Sem `VITE_API_URL`, o frontend usa `http://localhost:3000/api`, endereço que só funciona no computador onde a API estiver rodando. Isso não funciona para visitantes do site publicado.
